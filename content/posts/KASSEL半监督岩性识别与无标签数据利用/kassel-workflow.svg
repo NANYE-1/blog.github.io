@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="1060" viewBox="0 0 660 1060" role="img" aria-labelledby="title desc">
+  <title id="title">KASSEL 训练与伪标签数据流</title>
+  <desc id="desc">真实标注数据经训练侧 ADASYN 进入多个 KAN。Stacking 用折外预测训练 XGBoost，Boosting 提高错分点权重，两路融合。当前模型预测无标签点，按逐步降低的置信度阈值筛选伪标签，并回到训练侧更新。验证和测试数据不参与样本合成。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#657681"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #203440; text-anchor: middle; }
+      .main { font-size: 25px; font-weight: 600; }
+      .sub { font-size: 22px; }
+      .small { font-size: 20px; }
+      .box { fill: #f0f4f5; stroke: #a1b1b8; stroke-width: 1.4; }
+      .accent { fill: #e8f1ec; stroke: #8ca699; stroke-width: 1.4; }
+      .flow { fill: none; stroke: #657681; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="660" height="1060" rx="12" fill="#ffffff"/>
+  <rect class="box" x="105" y="28" width="450" height="84" rx="10"/>
+  <text class="main" x="330" y="62">真实标注训练数据</text>
+  <text class="sub" x="330" y="94">六维测井输入 ＋ 五类岩性标签</text>
+  <path class="flow" d="M330 112 V142"/>
+  <rect class="box" x="105" y="145" width="450" height="80" rx="10"/>
+  <text class="main" x="330" y="178">训练侧 ADASYN</text>
+  <text class="sub" x="330" y="209">类别平衡：整体预处理 ／ 折内重采样</text>
+  <path class="flow" d="M330 225 V256"/>
+  <rect class="box" x="105" y="260" width="450" height="90" rx="10"/>
+  <text class="main" x="330" y="295">多个 KAN 基分类器</text>
+  <text class="sub" x="330" y="328">可学习样条 ＋ Softmax 类别概率</text>
+  <path class="flow" d="M270 350 V375 H180 V397"/>
+  <path class="flow" d="M390 350 V375 H480 V397"/>
+  <rect class="box" x="52" y="401" width="256" height="116" rx="10"/>
+  <text class="main" x="180" y="434">Stacking 路径</text>
+  <text class="sub" x="180" y="467">折外预测 → 元特征</text>
+  <text class="sub" x="180" y="499">XGBoost 组合判断</text>
+  <rect class="box" x="352" y="401" width="256" height="116" rx="10"/>
+  <text class="main" x="480" y="434">Boosting 路径</text>
+  <text class="sub" x="480" y="467">提高错分样本权重</text>
+  <text class="sub" x="480" y="499">迭代训练基学习器</text>
+  <path class="flow" d="M180 517 V543 H294 V567"/>
+  <path class="flow" d="M480 517 V543 H366 V567"/>
+  <rect class="box" x="105" y="571" width="450" height="80" rx="10"/>
+  <text class="main" x="330" y="604">融合得到当前分类器</text>
+  <text class="sub" x="330" y="635">预测无标签池中的测井点</text>
+  <path class="flow" d="M330 651 V685"/>
+  <rect class="accent" x="105" y="689" width="450" height="104" rx="10"/>
+  <text class="main" x="330" y="726">只接纳高置信度伪标签</text>
+  <text class="sub" x="330" y="759">阈值逐步由 0.90 降至 0.70</text>
+  <text class="small" x="330" y="783">未达到门槛的点不必加入训练</text>
+  <path class="flow" d="M105 741 H28 V185 H101"/>
+  <rect x="6" y="248" width="44" height="128" fill="#ffffff"/>
+  <text class="small" x="28" y="272">伪</text>
+  <text class="small" x="28" y="299">标</text>
+  <text class="small" x="28" y="326">签</text>
+  <text class="small" x="28" y="353">回流</text>
+  <path class="flow" d="M330 793 V837"/>
+  <text class="small" x="423" y="821">完成训练后</text>
+  <rect class="box" x="105" y="841" width="450" height="80" rx="10"/>
+  <text class="main" x="330" y="875">岩性预测 ＋ SHAP 解释</text>
+  <text class="sub" x="330" y="906">SHAP 不参与生成伪标签</text>
+  <line x1="60" y1="953" x2="600" y2="953" stroke="#c5cfd4"/>
+  <text class="sub" x="330" y="987">验证／测试点保持真实，不参与合成</text>
+  <text class="small" x="330" y="1020">依据原文重新整理；不是作者代码执行图</text>
+</svg>
